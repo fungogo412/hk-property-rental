@@ -11,8 +11,16 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- 捲動互動暖光背景層（穿透磨砂玻璃卡片） -->
+  <div class="ambient-lights" aria-hidden="true">
+    <div class="light-orb orb-1" id="lightOrb1"></div>
+    <div class="light-orb orb-2" id="lightOrb2"></div>
+    <div class="light-orb orb-3" id="lightOrb3"></div>
+  </div>
+
   <!-- 導覽列 -->
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
+    <div class="scroll-light-bar" id="scrollLightBar" aria-hidden="true"></div>
     <div class="container header-inner">
       <a href="#top" class="brand" id="brandLink">
         <div class="brand-mark" aria-hidden="true">居</div>

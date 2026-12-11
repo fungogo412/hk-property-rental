@@ -84,10 +84,16 @@
     submitWaFollowupBtn: document.getElementById("submitWaFollowupBtn"),
     submitAnotherBtn: document.getElementById("submitAnotherBtn"),
     backToBrowseBtn: document.getElementById("backToBrowseBtn"),
+    siteHeader: document.getElementById("siteHeader"),
+    scrollLightBar: document.getElementById("scrollLightBar"),
+    lightOrb1: document.getElementById("lightOrb1"),
+    lightOrb2: document.getElementById("lightOrb2"),
+    lightOrb3: document.getElementById("lightOrb3"),
     toast: document.getElementById("toast")
   };
 
   let uploadedPhotos = [];
+  let cardRevealObserver = null;
 
   const WHATSAPP_ICON_SVG =
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.48-8.4Zm-8.46 18.32h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.89 9.89 0 0 1-1.52-5.24c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.47-4.45 9.85-9.92 9.85Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>';
@@ -353,7 +359,7 @@
         const coLivingHtml = renderCoLivingPanel(item);
 
         return `
-          <article class="property-card ${isRented ? "is-rented" : ""}" data-id="${escapeHtml(item.id)}">
+          <article class="property-card scroll-reveal ${isRented ? "is-rented" : ""}" data-id="${escapeHtml(item.id)}">
             <div class="card-media" data-open-id="${escapeHtml(item.id)}">
               <img src="${escapeHtml(item.coverImage)}" alt="${escapeHtml(item.title)}" loading="lazy" />
               <div class="card-badges-top">
@@ -420,6 +426,94 @@
         `;
       })
       .join("");
+
+    observeCardsForLightReveal();
+  }
+
+  function observeCardsForLightReveal() {
+    const cards = el.listingsGrid.querySelectorAll(".property-card.scroll-reveal");
+    if (!cards.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      cards.forEach((c) => c.classList.add("in-view"));
+      return;
+    }
+
+    if (cardRevealObserver) cardRevealObserver.disconnect();
+    cardRevealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    cards.forEach((card, idx) => {
+      card.style.transitionDelay = `${Math.min(idx % 3, 2) * 55}ms`;
+      cardRevealObserver.observe(card);
+    });
+  }
+
+  function initScrollLightEffects() {
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ticking = false;
+
+    const updateLights = () => {
+      ticking = false;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, scrollY / docHeight));
+
+      if (el.siteHeader) {
+        el.siteHeader.classList.toggle("is-scrolled", scrollY > 18);
+      }
+      if (el.scrollLightBar) {
+        el.scrollLightBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+
+      if (!prefersReduced) {
+        const shift1X = Math.sin(progress * Math.PI * 1.4) * 90;
+        const shift1Y = scrollY * 0.12;
+        const shift2X = -Math.sin(progress * Math.PI * 1.2) * 85;
+        const shift2Y = -scrollY * 0.09;
+        const shift3X = Math.cos(progress * Math.PI * 1.5) * 75;
+        const shift3Y = -scrollY * 0.07;
+
+        if (el.lightOrb1) el.lightOrb1.style.transform = `translate3d(${shift1X.toFixed(1)}px, ${shift1Y.toFixed(1)}px, 0)`;
+        if (el.lightOrb2) el.lightOrb2.style.transform = `translate3d(${shift2X.toFixed(1)}px, ${shift2Y.toFixed(1)}px, 0)`;
+        if (el.lightOrb3) el.lightOrb3.style.transform = `translate3d(${shift3X.toFixed(1)}px, ${shift3Y.toFixed(1)}px, 0)`;
+      }
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateLights);
+        }
+      },
+      { passive: true }
+    );
+
+    // 卡片滑鼠輕移暖光跟隨
+    if (el.listingsGrid && !prefersReduced) {
+      el.listingsGrid.addEventListener("mousemove", (e) => {
+        const card = e.target.closest(".property-card");
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty("--mx", `${x.toFixed(1)}%`);
+        card.style.setProperty("--my", `${y.toFixed(1)}%`);
+      });
+    }
+
+    updateLights();
   }
 
   function openListingModal(id) {
@@ -1049,6 +1143,7 @@
   async function init() {
     applySiteConfig();
     bindEvents();
+    initScrollLightEffects();
 
     await refreshData(false);
 
