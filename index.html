@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>港居租務｜香港、九龍、新界住宅及商鋪出租</title>
+  <meta name="description" content="精選香港島、九龍、新界獨立單位及分間單位租盤與商鋪出租，支援 Google Photos 瀏覽高清相簿及一鍵 WhatsApp 查詢。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 導覽列 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandLink">
+        <div class="brand-mark" aria-hidden="true">居</div>
+        <div>
+          <div class="brand-name" id="headerSiteName">港居租務</div>
+          <div class="brand-sub" id="headerSiteSub">HK SPACES · 住宅及商鋪出租</div>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="物業主分類切換">
+        <div class="primary-mode-tabs" id="mainModeTabs" role="tablist">
+          <button type="button" class="mode-tab-btn active" role="tab" aria-selected="true" data-main-tab="住宅">
+            🏠 住宅租盤 <span class="mode-tab-count" id="tabCountResidential">0</span>
+          </button>
+          <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-main-tab="商鋪">
+            🏪 商鋪租盤 <span class="mode-tab-count" id="tabCountShop">0</span>
+          </button>
+          <button type="button" class="mode-tab-btn" role="tab" aria-selected="false" data-main-tab="放盤">
+            🔑 幫你放盤
+          </button>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="admin.html" class="btn btn-outline btn-sm" title="業主管理後台：新增及修改樓盤資料、價錢或連接 Google Sheets">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          更新樓盤
+        </a>
+        <a href="#" id="headerWhatsAppBtn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.48-8.4Zm-8.46 18.32h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.89 9.89 0 0 1-1.52-5.24c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.47-4.45 9.85-9.92 9.85Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+          WhatsApp 查詢
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 瀏覽租盤區（住宅 / 商鋪模式顯示） -->
+  <div id="browseView">
+  <!-- 主視覺區 -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="hero-eyebrow" id="heroOfficeHours">每日 09:30 - 21:30 歡迎查詢</div>
+        <h1 id="heroTitle">嚴選香港住宅及商鋪租盤</h1>
+        <p id="heroDescription">涵蓋港島、九龍、新界獨立單位及分間單位，提供高清 Google Photos 相簿及一鍵 WhatsApp 預約睇樓。</p>
+      </div>
+      <div class="hero-stats" aria-label="租盤統計">
+        <div class="stat-pill">
+          <strong id="stat1Value">-</strong>
+          <span id="stat1Label">招租中住宅</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="stat2Value">-</strong>
+          <span id="stat2Label">獨立單位</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="stat3Value">-</strong>
+          <span id="stat3Label">分間單位</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="stat4Value">-</strong>
+          <span id="stat4Label">合租單位</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 篩選列 -->
+  <section class="filter-dock-wrap" aria-label="樓盤篩選">
+    <div class="container">
+      <div class="filter-dock">
+        <!-- 第一排：地區（香港／九龍／新界）＋ 單位類型（獨立單位／分間單位） -->
+        <div class="filter-row">
+          <div class="filter-group" role="group" aria-label="按地區篩選" id="regionChips">
+            <span class="filter-label">地區</span>
+            <button type="button" class="chip active" data-region="全部">全部 <span class="chip-count" data-count-region="全部">0</span></button>
+            <button type="button" class="chip" data-region="香港">香港島 <span class="chip-count" data-count-region="香港">0</span></button>
+            <button type="button" class="chip" data-region="九龍">九龍 <span class="chip-count" data-count-region="九龍">0</span></button>
+            <button type="button" class="chip" data-region="新界">新界 <span class="chip-count" data-count-region="新界">0</span></button>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="按商鋪類型篩選" id="leaseTypeChips" style="display:none;">
+            <span class="filter-label">商鋪類型</span>
+            <button type="button" class="chip active-shop" data-lease-type="全部">全部商鋪 <span class="chip-count" data-count-lease="全部">0</span></button>
+            <button type="button" class="chip" data-lease-type="長租鋪">長租鋪 <span class="chip-count" data-count-lease="長租鋪">0</span></button>
+            <button type="button" class="chip" data-lease-type="短租鋪">短租鋪 <span class="chip-count" data-count-lease="短租鋪">0</span></button>
+            <button type="button" class="chip" data-lease-type="共享辦公室">共享辦公室 <span class="chip-count" data-count-lease="共享辦公室">0</span></button>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="按單位類型篩選" id="unitTypeChips">
+            <span class="filter-label" id="unitTypeFilterLabel">單位類型</span>
+            <button type="button" class="chip active-gold" data-unit-type="全部">全部</button>
+            <button type="button" class="chip" data-unit-type="獨立單位">獨立單位</button>
+            <button type="button" class="chip" data-unit-type="分間單位">分間單位</button>
+            <button type="button" class="chip" data-unit-type="合租單位" id="colivingFilterBtn">合租單位</button>
+          </div>
+        </div>
+
+        <!-- 第二排：搜尋、價錢、排序、只看招租中 -->
+        <div class="filter-controls">
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="searchInput" class="input-box" placeholder="搜尋地區、樓盤名稱、盤號（如：銅鑼灣、旺角、紅磡）" />
+          </div>
+
+          <select id="priceSelect" class="select-box" aria-label="月租預算">
+            <option value="all">月租：不限</option>
+            <option value="0-10000">HK$ 10,000 以下</option>
+            <option value="10000-20000">HK$ 10,000 - 20,000</option>
+            <option value="20000-40000">HK$ 20,000 - 40,000</option>
+            <option value="40000-9999999">HK$ 40,000 以上</option>
+          </select>
+
+          <select id="sortSelect" class="select-box" aria-label="排序方式">
+            <option value="latest">排序：最新更新</option>
+            <option value="price-asc">租金：由低至高</option>
+            <option value="price-desc">租金：由高至低</option>
+            <option value="area-desc">面積：由大至小</option>
+          </select>
+
+          <label class="toggle-available">
+            <input type="checkbox" id="hideRentedCheckbox" />
+            <span>隱藏已租出</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 租盤列表區 -->
+  <main class="container">
+    <div class="results-bar">
+      <div class="results-summary" id="resultsSummary">正在載入租盤資料...</div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="sync-badge" id="syncBadge">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">正在同步...</span>
+        </div>
+        <button type="button" id="refreshSyncBtn" class="btn btn-outline btn-sm" style="padding:5px 12px; font-size:12px;">↻ 重新同步</button>
+      </div>
+    </div>
+
+    <div id="syncErrorBanner" style="display:none; margin-bottom:18px; padding:12px 16px; border-radius:12px; background:#fef3c7; border:1px solid #f59e0b; color:#92400e; font-size:13.5px;"></div>
+
+    <div class="listings-grid" id="listingsGrid" aria-live="polite"></div>
+  </main>
+  </div>
+
+  <!-- 幫你放盤表格區 -->
+  <section class="submit-section" id="submitListingView" style="display:none;" aria-label="業主放盤表格">
+    <div class="container">
+      <div class="submit-shell">
+        <!-- 簡介卡片 -->
+        <div class="submit-intro-card">
+          <div class="submit-intro-pill">✨ 免費放盤配對 · 真實核實上架</div>
+          <h2>只要是好地方，都會有人需要</h2>
+          <p>
+            無論你是擁有溫馨住宅、合租房間、旺區地鋪、特色短租空間抑或工商寫字樓，只要用心整理、是好地方，就一定會遇上真正欣賞它的租客。請填寫以下簡單資料並上載單位相片，我們會盡快聯絡你並驗證資料真實性，核實後便會為你上架到網站！
+          </p>
+        </div>
+
+        <!-- 放盤表格卡片 -->
+        <div class="submit-form-card" id="submitFormCard">
+          <form id="ownerListingForm">
+            <div class="submit-grid">
+              <!-- 1. 住宅 / 工商 -->
+              <div class="submit-field">
+                <span class="submit-label">1. 物業類別 <span class="req">*</span></span>
+                <div class="choice-group">
+                  <label class="choice-option">
+                    <input type="radio" name="postCategory" value="住宅" checked />
+                    <span>🏠 住宅</span>
+                  </label>
+                  <label class="choice-option">
+                    <input type="radio" name="postCategory" value="工商" />
+                    <span>🏢 工商（商鋪／辦公）</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 2. 獨立 / 合租 -->
+              <div class="submit-field">
+                <span class="submit-label">2. 單位形式 <span class="req">*</span></span>
+                <div class="choice-group">
+                  <label class="choice-option">
+                    <input type="radio" name="postUnitMode" value="獨立" checked />
+                    <span>🚪 獨立</span>
+                  </label>
+                  <label class="choice-option">
+                    <input type="radio" name="postUnitMode" value="合租" />
+                    <span>👥 合租</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 3. 長租 / 短租 -->
+              <div class="submit-field">
+                <span class="submit-label">3. 租期類型 <span class="req">*</span></span>
+                <div class="choice-group">
+                  <label class="choice-option">
+                    <input type="radio" name="postLeaseTerm" value="長租" checked />
+                    <span>📅 長租（月租）</span>
+                  </label>
+                  <label class="choice-option">
+                    <input type="radio" name="postLeaseTerm" value="短租" />
+                    <span>⚡ 短租（日租）</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 4. 價錢（隨長短租切換月租金 / 日租金） -->
+              <div class="submit-field">
+                <label class="submit-label" for="postPrice">
+                  <span id="postPriceLabel">4. 期望月租金</span> <span class="req">*</span>
+                </label>
+                <div class="price-input-group">
+                  <span class="price-prefix">HK$</span>
+                  <input type="number" id="postPrice" class="input-box" min="1" step="1" placeholder="例如：18000" required />
+                  <span class="price-suffix" id="postPriceSuffix">/ 月</span>
+                </div>
+                <span class="submit-hint" id="postPriceHint">長租請填寫每月租金（港幣）</span>
+              </div>
+
+              <!-- 5. 地址 -->
+              <div class="submit-field full">
+                <label class="submit-label" for="postAddress">5. 物業地址 <span class="req">*</span></label>
+                <input type="text" id="postAddress" class="input-box" placeholder="請填寫地區、街道或大廈名稱（例如：銅鑼灣利園山道 XX 大廈中層）" required />
+              </div>
+
+              <!-- 6. 電話號碼 / WhatsApp -->
+              <div class="submit-field">
+                <label class="submit-label" for="postPhone">6. 聯絡電話 / WhatsApp <span class="req">*</span></label>
+                <input type="tel" id="postPhone" class="input-box" placeholder="例如：9123 4567" required />
+                <span class="submit-hint">只供我們聯絡你核實放盤及安排租客查詢，不會隨意公開</span>
+              </div>
+
+              <!-- 7. 是否可以養寵物 -->
+              <div class="submit-field">
+                <span class="submit-label">7. 是否可以養寵物 <span class="req">*</span></span>
+                <div class="choice-group cols-3">
+                  <label class="choice-option">
+                    <input type="radio" name="postPets" value="可以養寵物" checked />
+                    <span>🐾 可以</span>
+                  </label>
+                  <label class="choice-option">
+                    <input type="radio" name="postPets" value="不可養寵物" />
+                    <span>🚫 不可以</span>
+                  </label>
+                  <label class="choice-option">
+                    <input type="radio" name="postPets" value="可商議" />
+                    <span>💬 可商議</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 8. 其他要求 -->
+              <div class="submit-field full">
+                <label class="submit-label" for="postNotes">8. 其他要求或單位補充資料</label>
+                <textarea id="postNotes" class="submit-textarea" placeholder="例如：實用面積、間隔、合租人數、免租期、租客職業要求、最短租期、Google Photos 相簿連結等..."></textarea>
+              </div>
+
+              <!-- 9. 上載照片 -->
+              <div class="submit-field full">
+                <span class="submit-label">9. 上載單位照片（支援多張相片）</span>
+                <div class="upload-dropzone" id="photoDropzone" role="button" tabindex="0" aria-label="點擊或拖放上載單位相片">
+                  <strong>📷 點擊選擇相片，或直接將相片拖放到這裡</strong>
+                  <span>支援 JPG、PNG、WEBP，建議上載大廳、房間、廚廁或門面實景相片（最多 8 張）</span>
+                  <input type="file" id="postPhotosInput" accept="image/*" multiple style="display:none;" />
+                </div>
+                <div class="upload-preview-grid" id="photoPreviewGrid"></div>
+              </div>
+            </div>
+
+            <!-- 10. 發送按鈕 -->
+            <div class="submit-footer">
+              <span class="submit-hint">提交後我們會盡快聯絡你並驗證資料真實性，核實後免費上架到網站。</span>
+              <button type="submit" class="btn btn-navy btn-lg" id="postSubmitBtn">
+                ✉️ 立即發送放盤資料
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 提交成功畫面 -->
+        <div class="submit-success-card" id="submitSuccessCard" style="display:none;">
+          <div class="success-icon-circle" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3>已收到你的放盤資料！</h3>
+          <p class="success-lead">
+            感謝你的信任！我們已收到你提交的物業資料，<strong>將會盡快回覆聯絡你並驗證資料真實性</strong>；完成核實後，你的單位便會正式上架顯示到網站！
+          </p>
+          <div class="success-delivery-note" id="submitDeliveryNote"></div>
+          <div class="success-summary-box" id="submitSummaryBox"></div>
+          <div class="success-actions">
+            <a href="#" id="submitMailtoFallbackBtn" class="btn btn-outline" style="display:none;">📧 開啟電郵軟件補充傳送</a>
+            <a href="#" id="submitWaFollowupBtn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              💬 用 WhatsApp 補傳更多相片／影片
+            </a>
+            <button type="button" class="btn btn-navy" id="submitAnotherBtn">提交另一個放盤</button>
+            <button type="button" class="btn btn-outline" id="backToBrowseBtn">返回瀏覽租盤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 租盤詳情彈窗 -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-meta" id="modalHeaderMeta"></div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="關閉視窗">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <div class="results-summary" id="modalFooterHint">歡迎 WhatsApp 查詢或預約實地睇樓</div>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="copyLinkBtn">複製租盤連結</button>
+          <a href="#" id="modalWhatsAppBtn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.48-8.4Zm-8.46 18.32h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.89 9.89 0 0 1-1.52-5.24c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.47-4.45 9.85-9.92 9.85Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+            一鍵 WhatsApp 查詢此單位
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右下角浮動 WhatsApp 按鈕 -->
+  <a href="#" id="floatingWhatsAppBtn" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="WhatsApp 聯絡業主">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.48-8.4Zm-8.46 18.32h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.89 9.89 0 0 1-1.52-5.24c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.47-4.45 9.85-9.92 9.85Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span>WhatsApp 查詢</span>
+  </a>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerSiteName">港居租務</strong> · <span id="footerContactName">業主／租務顧問</span><br />
+        <span>所有樓盤資料及價錢均以最新更新及實地睇樓為準。</span>
+      </div>
+      <div class="footer-links">
+        <a href="admin.html">業主管理後台（更新樓盤／價錢）</a>
+        <a href="#" id="footerWhatsAppLink" target="_blank" rel="noopener noreferrer">聯絡我們</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

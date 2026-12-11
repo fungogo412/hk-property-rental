@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>業主管理後台｜港居租務</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark" aria-hidden="true">管</div>
+        <div>
+          <div class="brand-name" id="adminHeaderName">業主管理後台</div>
+          <div class="brand-sub">輕鬆更新租盤、價錢、Google Photos 及 WhatsApp 設定</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">← 返回前台網站</a>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm" style="display:none;">鎖定後台</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 密碼鎖畫面 -->
+  <section class="admin-lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="brand-mark" style="margin: 0 auto;">鎖</div>
+      <h1>進入業主管理後台</h1>
+      <p>輸入管理密碼即可新增／編輯租盤、快速改價，或連接 Google Sheets 實現手機即時更新。</p>
+      <form class="lock-form" id="loginForm">
+        <input type="password" id="passcodeInput" class="input-box" placeholder="請輸入管理密碼" autocomplete="current-password" required />
+        <button type="submit" class="btn btn-navy btn-lg">解鎖進入</button>
+      </form>
+      <div class="status-message err" id="loginError"></div>
+      <div class="lock-hint">預設示範密碼：<strong>8888</strong>（進入後可於「網站及 WhatsApp 設定」更改）</div>
+    </div>
+  </section>
+
+  <!-- 後台主介面 -->
+  <main class="container admin-main" id="adminApp" style="display:none;">
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab active" data-tab="listings">樓盤及價錢管理</button>
+      <button type="button" class="admin-tab" data-tab="sheets">Google Sheets 即時同步（推薦）</button>
+      <button type="button" class="admin-tab" data-tab="settings">網站及 WhatsApp 設定</button>
+    </div>
+
+    <!-- 分頁 1：樓盤及價錢管理 -->
+    <section class="admin-panel active" id="tab-listings">
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span>全部樓盤</span>
+          <strong id="sumTotal">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>招租中</span>
+          <strong id="sumAvailable">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>獨立單位</span>
+          <strong id="sumIndependent">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>分間單位</span>
+          <strong id="sumSubdivided">0</strong>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>快速操作提示：</strong>你可以直接在下方表格修改<strong>月租價錢</strong>或一鍵切換「招租中／已租出」。修改會即時儲存在此瀏覽器作預覽；若已將網站放上網，請使用<strong>「Google Sheets 即時同步」</strong>（改試算表即自動更新網站）或按<strong>「下載 data.js」</strong>覆蓋網站檔案。
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button type="button" class="btn btn-navy" id="addListingBtn">+ 新增租盤／商鋪</button>
+          <input type="search" id="adminSearchInput" class="input-box" style="width: 240px;" placeholder="搜尋盤號、地區或名稱..." />
+        </div>
+        <div class="toolbar-right">
+          <button type="button" class="btn btn-outline btn-sm" id="exportResCsvBtn">下載住宅範本 (.csv)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="exportShopCsvBtn">下載商鋪範本 (.csv)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn">下載全部合併 (.csv)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="exportDataJsBtn">下載 data.js 檔案</button>
+          <button type="button" class="btn btn-danger btn-sm" id="resetDefaultBtn">重設回預設示範</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>相片</th>
+                <th>盤號 / 樓盤名稱</th>
+                <th>地區</th>
+                <th>類型</th>
+                <th>快速改價 (HK$/月)</th>
+                <th>狀態（點擊切換）</th>
+                <th>Google Photos</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 2：Google Sheets 即時同步 -->
+    <section class="admin-panel" id="tab-sheets">
+      <div class="card-section">
+        <h2>連接 Google Sheets，用手機隨時改價錢及加減盤</h2>
+        <p>只要將樓盤資料放進 Google Sheets 試算表，以後無論用手機抑或電腦改價錢、加新盤或標記「已租出」，網站就會自動即時同步，完全無需修改程式碼！</p>
+
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="sheetResUrlInput">住宅分頁連結（推薦分開管理，如使用雙分頁可填此欄）</label>
+            <input type="url" id="sheetResUrlInput" class="input-box" placeholder="貼上住宅分頁網址（例如 ...edit#gid=111111）" />
+          </div>
+          <div class="form-field full">
+            <label for="sheetShopUrlInput">商鋪分頁連結（推薦分開管理，如使用雙分頁可填此欄）</label>
+            <input type="url" id="sheetShopUrlInput" class="input-box" placeholder="貼上商鋪分頁網址（例如 ...edit#gid=222222）" />
+          </div>
+          <div class="form-field full">
+            <label for="sheetUrlInput">或：單一合併分頁連結（把住宅及商鋪放同一頁時使用）</label>
+            <input type="url" id="sheetUrlInput" class="input-box" placeholder="貼上 https://docs.google.com/spreadsheets/d/xxxx/edit 或發佈至網絡的 CSV 連結" />
+            <small>若上方兩個分頁有填寫，系統會自動分別讀取「住宅」及「商鋪」分頁並合併顯示；留空則讀取此單一連結。</small>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button type="button" class="btn btn-navy" id="testAndSaveSheetBtn">測試並儲存連結</button>
+          <button type="button" class="btn btn-outline" id="downloadResTemplateBtn">下載住宅範本 (.csv)</button>
+          <button type="button" class="btn btn-outline" id="downloadShopTemplateBtn">下載商鋪範本 (.csv)</button>
+          <button type="button" class="btn btn-outline" id="downloadTemplateBtn">下載合併範本 (.csv)</button>
+          <button type="button" class="btn btn-outline" id="clearSheetBtn">中斷同步（改用本地資料）</button>
+        </div>
+
+        <div class="status-message" id="sheetStatusMsg"></div>
+      </div>
+
+      <div class="card-section">
+        <h2>3 分鐘設定教學（零程式碼）</h2>
+        <ol class="steps-list">
+          <li>點擊上方<strong>「下載現有資料成 CSV 範本」</strong>，會下載一個已排好全部欄位的 <code>hk-rentals-template.csv</code> 檔案。</li>
+          <li>打開 <a href="https://sheets.google.com" target="_blank" rel="noopener noreferrer" style="color:var(--gphotos-blue);text-decoration:underline;">Google Sheets</a> 建立新試算表，選擇<strong>「檔案 → 匯入 → 上傳」</strong>剛下載的 CSV。</li>
+          <li>在 Google Sheets 右上角按<strong>「共用」</strong>，將存取權改為<strong>「任何知道連結的人（檢視者）」</strong>；或者按<strong>「檔案 → 共用 → 發佈到網絡 → 選擇『逗號分隔值 (.csv)』」</strong>並複製連結。</li>
+          <li>將連結貼回上方輸入欄，按<strong>「測試並儲存連結」</strong>；最後到「網站及 WhatsApp 設定」下載更新後的 <code>config.js</code> 放回網站資料夾，所有人瀏覽你的網站都會即時讀取這份 Google Sheet！</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 分頁 3：網站及 WhatsApp 設定 -->
+    <section class="admin-panel" id="tab-settings">
+      <div class="card-section">
+        <h2>品牌名稱及 WhatsApp 聯絡設定</h2>
+        <p>設定你的 WhatsApp 電話號碼後，前台所有「一鍵 WhatsApp 查詢」按鈕都會自動連到你的帳號，並預填好客人所選的盤號、地區與租金。</p>
+
+        <form id="settingsForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="cfgSiteName">網站 / 品牌名稱</label>
+              <input type="text" id="cfgSiteName" class="input-box" required />
+            </div>
+            <div class="form-field">
+              <label for="cfgSiteSubtitle">副標題</label>
+              <input type="text" id="cfgSiteSubtitle" class="input-box" />
+            </div>
+            <div class="form-field">
+              <label for="cfgWhatsapp">WhatsApp 電話號碼（含香港區號 852）</label>
+              <input type="tel" id="cfgWhatsapp" class="input-box" placeholder="例如：85291234567" required />
+              <small>只需輸入數字，不要加 + 號或空格（例如 85298765432）。</small>
+            </div>
+            <div class="form-field">
+              <label for="cfgOwnerEmail">接收「幫你放盤」電郵地址</label>
+              <input type="email" id="cfgOwnerEmail" class="input-box" placeholder="例如：yourname@gmail.com" />
+              <small>業主填妥「幫你放盤」表格及相片後，會發送到此電郵地址。</small>
+            </div>
+            <div class="form-field">
+              <label for="cfgContactName">聯絡人稱呼</label>
+              <input type="text" id="cfgContactName" class="input-box" placeholder="例如：陳先生（業主）" />
+            </div>
+            <div class="form-field">
+              <label for="cfgOfficeHours">查詢時間標語</label>
+              <input type="text" id="cfgOfficeHours" class="input-box" />
+            </div>
+            <div class="form-field">
+              <label for="cfgPasscode">管理後台密碼</label>
+              <input type="text" id="cfgPasscode" class="input-box" required />
+            </div>
+            <div class="form-field full">
+              <label for="cfgHeroTitle">首頁主標題</label>
+              <input type="text" id="cfgHeroTitle" class="input-box" />
+            </div>
+            <div class="form-field full">
+              <label for="cfgHeroDesc">首頁簡介</label>
+              <textarea id="cfgHeroDesc" class="textarea-box"></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+            <button type="submit" class="btn btn-navy">儲存設定（即時預覽）</button>
+            <button type="button" class="btn btn-outline" id="exportConfigJsBtn">下載 config.js 檔案</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 新增 / 編輯樓盤彈窗 -->
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <strong id="editModalTitle" style="font-size:17px; color:var(--bg-navy);">新增租盤／商鋪</strong>
+        <button type="button" class="modal-close" id="editModalCloseBtn" aria-label="關閉">&times;</button>
+      </div>
+      <form id="listingForm">
+        <div class="modal-body">
+          <input type="hidden" id="editOriginalId" />
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fId">盤號 *</label>
+              <input type="text" id="fId" class="input-box" placeholder="例如：HK-004" required />
+            </div>
+            <div class="form-field">
+              <label for="fStatus">招租狀態 *</label>
+              <select id="fStatus" class="select-box">
+                <option value="招租中">招租中</option>
+                <option value="已租出">已租出</option>
+              </select>
+            </div>
+
+            <div class="form-field full">
+              <label for="fTitle">樓盤／商鋪名稱 *</label>
+              <input type="text" id="fTitle" class="input-box" placeholder="例如：銅鑼灣利園山道雅緻兩房單位" required />
+            </div>
+
+            <div class="form-field">
+              <label for="fRegion">區域（香港／九龍／新界）*</label>
+              <select id="fRegion" class="select-box">
+                <option value="香港">香港</option>
+                <option value="九龍">九龍</option>
+                <option value="新界">新界</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fDistrict">分區</label>
+              <input type="text" id="fDistrict" class="input-box" placeholder="例如：銅鑼灣、旺角、沙田" />
+            </div>
+
+            <div class="form-field">
+              <label for="fUnitType">單位類型（獨立／分間／合租）*</label>
+              <select id="fUnitType" class="select-box">
+                <option value="獨立單位">獨立單位</option>
+                <option value="分間單位">分間單位</option>
+                <option value="合租單位">合租單位</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fCategory">物業用途 *</label>
+              <select id="fCategory" class="select-box">
+                <option value="住宅">住宅</option>
+                <option value="商鋪">商鋪</option>
+                <option value="工廈/商廈">工廈/商廈</option>
+              </select>
+            </div>
+
+            <div class="form-field full" id="shopLeaseWrap" style="display:none;">
+              <label for="fLeaseType">商鋪類型（長租鋪／短租鋪／共享辦公室）*</label>
+              <select id="fLeaseType" class="select-box">
+                <option value="長租鋪">長租鋪</option>
+                <option value="短租鋪">短租鋪</option>
+                <option value="共享辦公室">共享辦公室</option>
+              </select>
+            </div>
+
+            <div class="form-field" id="colivingTotalWrap" style="display:none;">
+              <label for="fTotalSlots">合租總人數（該單位最多可住幾人）*</label>
+              <input type="number" id="fTotalSlots" class="input-box" min="1" max="20" placeholder="例如：3" />
+            </div>
+            <div class="form-field" id="colivingAvailWrap" style="display:none;">
+              <label for="fAvailableSlots">尚餘合租位（現時仲有幾多個空位）*</label>
+              <input type="number" id="fAvailableSlots" class="input-box" min="0" max="20" placeholder="例如：1（0 表示已滿額）" />
+            </div>
+
+            <div class="form-field">
+              <label for="fPrice">月租 (HK$) *</label>
+              <input type="number" id="fPrice" class="input-box" min="0" step="100" placeholder="例如：18500" required />
+            </div>
+            <div class="form-field">
+              <label for="fArea">實用面積（平方呎）</label>
+              <input type="number" id="fArea" class="input-box" min="0" placeholder="例如：420" />
+            </div>
+
+            <div class="form-field">
+              <label for="fLayout">間隔</label>
+              <input type="text" id="fLayout" class="input-box" placeholder="例如：2房1廳 / 開放式套房 / 地鋪" />
+            </div>
+            <div class="form-field">
+              <label for="fFloor">樓層 / 景觀</label>
+              <input type="text" id="fFloor" class="input-box" placeholder="例如：中層 · 開揚市景" />
+            </div>
+
+            <div class="form-field full">
+              <label for="fAddress">地址 / 交通位置</label>
+              <input type="text" id="fAddress" class="input-box" placeholder="例如：銅鑼灣港鐵站步行 3 分鐘" />
+            </div>
+
+            <div class="form-field full">
+              <label for="fGooglePhotos">Google Photos 共享相簿連結（給客人看更多相片）</label>
+              <input type="url" id="fGooglePhotos" class="input-box" placeholder="貼上 https://photos.app.goo.gl/xxxxx" />
+              <small>在 Google Photos 建立相簿 → 按「分享」→「建立連結」並貼上即可。</small>
+            </div>
+
+            <div class="form-field full">
+              <label for="fCoverImage">封面相片連結（支援本地路徑或圖片網址／Google Drive 連結）</label>
+              <input type="text" id="fCoverImage" class="input-box" placeholder="images/hk-apartment.jpg 或 https://..." />
+              <div class="preset-photos" id="presetPhotos">
+                <button type="button" class="preset-photo-btn" data-photo="images/hk-apartment.jpg">套用：港島住宅</button>
+                <button type="button" class="preset-photo-btn" data-photo="images/hk-shop.jpg">套用：旺街地鋪</button>
+                <button type="button" class="preset-photo-btn" data-photo="images/kln-studio.jpg">套用：九龍套房</button>
+                <button type="button" class="preset-photo-btn" data-photo="images/kln-arcade-shop.jpg">套用：商場細鋪</button>
+                <button type="button" class="preset-photo-btn" data-photo="images/nt-apartment.jpg">套用：新界露台單位</button>
+                <button type="button" class="preset-photo-btn" data-photo="images/nt-studio-office.jpg">套用：分間工作室</button>
+              </div>
+            </div>
+
+            <div class="form-field full">
+              <label for="fGallery">更多預覽相片連結（選填，以逗號或 | 分隔）</label>
+              <input type="text" id="fGallery" class="input-box" placeholder="images/hk-apartment.jpg | images/nt-apartment.jpg" />
+            </div>
+
+            <div class="form-field full">
+              <label for="fTags">特色標籤（以逗號分隔）</label>
+              <input type="text" id="fTags" class="input-box" placeholder="近港鐵、全新裝修、獨立廚廁、免佣" />
+            </div>
+
+            <div class="form-field full">
+              <label for="fDescription">詳細介紹</label>
+              <textarea id="fDescription" class="textarea-box" placeholder="介紹單位裝修、配套、交通及適合對象..."></textarea>
+            </div>
+
+            <div class="form-field full">
+              <label for="fTerms">租約條款 / 備註</label>
+              <input type="text" id="fTerms" class="input-box" placeholder="例如：一年死約一年生約｜兩按一上｜已包管理費" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="editModalCancelBtn">取消</button>
+          <button type="submit" class="btn btn-navy">儲存租盤資料</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
