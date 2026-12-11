@@ -1970,54 +1970,271 @@ button {
 }
 
 @media (max-width: 760px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  /* 緊湊整齊的手機頂部導覽列 */
   .header-inner {
     flex-wrap: wrap;
-    padding: 10px 0;
+    min-height: auto;
+    padding: 8px 0 9px;
+    gap: 8px;
   }
+
+  .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .brand-name {
+    font-size: 15.5px;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .header-actions .btn {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .header-actions .btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
   .header-nav {
     order: 3;
     width: 100%;
     justify-content: center;
   }
+
   .primary-mode-tabs {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
+    padding: 4px;
   }
+
   .mode-tab-btn {
-    padding: 8px 6px;
-    font-size: 13px;
-    gap: 4px;
+    height: 34px;
+    padding: 0 4px;
+    font-size: 12px;
+    gap: 3px;
+    line-height: 1;
+    min-width: 0;
   }
+
+  .mode-tab-count {
+    font-size: 10px;
+    padding: 1px 5px;
+    line-height: 1.2;
+  }
+
+  /* 減少頂部空位，4 個數據卡單行等寬對齊 */
+  .hero {
+    padding: 16px 0 44px;
+  }
+
+  .hero-inner {
+    gap: 14px;
+  }
+
+  .hero-eyebrow {
+    padding: 4px 10px;
+    font-size: 11px;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 {
+    font-size: 21px;
+    margin-bottom: 6px;
+  }
+
+  .hero p {
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .stat-pill {
+    min-width: 0;
+    padding: 8px 4px;
+    text-align: center;
+    border-radius: 12px;
+  }
+
+  .stat-pill strong {
+    font-size: 18px;
+  }
+
+  .stat-pill span {
+    font-size: 10.5px;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 篩選按鈕收細並單行對齊（支援流暢橫向滑動，絕不亂行） */
+  .filter-dock-wrap {
+    margin-top: -28px;
+    margin-bottom: 16px;
+  }
+
+  .filter-dock {
+    padding: 12px;
+    gap: 10px;
+    border-radius: 18px;
+  }
+
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .filter-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    gap: 6px;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .filter-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-label {
+    font-size: 11px;
+    flex-shrink: 0;
+    min-width: 48px;
+    margin-right: 0;
+  }
+
+  .chip {
+    padding: 5px 10px;
+    font-size: 12px;
+    gap: 4px;
+    flex-shrink: 0;
+    line-height: 1.25;
+  }
+
+  .chip-count {
+    font-size: 10px;
+    padding: 1px 5px;
+  }
+
+  .filter-controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .search-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .input-box,
+  .select-box {
+    height: 38px;
+    font-size: 13px;
+    padding: 0 10px;
+  }
+
+  .search-wrap .input-box {
+    padding-left: 34px;
+  }
+
+  .toggle-available {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    font-size: 12.5px;
+    padding: 2px 2px 0;
+  }
+
+  .results-bar {
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  .results-summary {
+    font-size: 13px;
+  }
+
+  .submit-section {
+    padding: 16px 0 48px;
+  }
+
   .submit-grid,
   .choice-group.cols-3 {
     grid-template-columns: 1fr;
   }
+
   .submit-form-card,
   .submit-intro-card {
-    padding: 22px 18px;
+    padding: 20px 16px;
   }
+
   .listings-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
+
   .detail-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .hero {
-    padding: 34px 0 64px;
-  }
-  .filter-controls {
-    grid-template-columns: 1fr;
-  }
+
   .whatsapp-fab span {
     display: none;
   }
+
   .whatsapp-fab {
-    padding: 14px;
+    padding: 13px;
     border-radius: 50%;
+    right: 16px;
+    bottom: 16px;
   }
+
   .detail-price-box {
     text-align: left;
+  }
+}
+
+@media (max-width: 390px) {
+  .mode-tab-btn {
+    font-size: 11.5px;
+    gap: 2px;
+  }
+  .header-actions .btn {
+    padding: 0 8px;
+    font-size: 11.5px;
   }
 }
